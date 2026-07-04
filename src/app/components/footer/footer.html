@@ -1,0 +1,43 @@
+<footer class="footer" role="contentinfo">
+  <div class="container">
+    <div class="footer__grid">
+      <div class="footer__brand">
+        <span class="footer__logo">N'OIR</span>
+        <span class="footer__tagline">The Luxury Salon</span>
+        <p>Where beauty meets artistry. Experience luxury redefined.</p>
+      </div>
+
+      <div class="footer__col">
+        <h4>Quick Links</h4>
+        <ul>
+          @for (link of navLinks; track link.path) {
+            <li><a [routerLink]="link.path">{{ link.label }}</a></li>
+          }
+        </ul>
+      </div>
+
+      <div class="footer__col">
+        <h4>Services</h4>
+        <ul>
+          @for (s of services; track s.id) {
+            <li><a routerLink="/services">{{ s.name }}</a></li>
+          }
+        </ul>
+      </div>
+
+      <div class="footer__col">
+        <h4>Connect</h4>
+        <ul>
+          <li><a href="https://instagram.com/noirtheluxurysalon" target="_blank" rel="noopener">Instagram</a></li>
+          <li><a href="https://facebook.com/noirtheluxurysalon" target="_blank" rel="noopener">Facebook</a></li>
+          <li><a [href]="'https://wa.me/' + contact.whatsapp" target="_blank" rel="noopener">WhatsApp</a></li>
+          <li><a routerLink="/contact">Location</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer__bottom">
+      <p>&copy; {{ year }} N'OIR The Luxury Salon. All rights reserved.</p>
+    </div>
+  </div>
+</footer>

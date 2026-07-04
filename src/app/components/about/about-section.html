@@ -1,0 +1,41 @@
+<section class="about section" id="about" aria-labelledby="about-title">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-header__label">Our Story</span>
+      <h2 class="section-header__title" id="about-title">About N'OIR</h2>
+      <p class="section-header__subtitle">A sanctuary of beauty, elegance, and transformation</p>
+    </div>
+
+    <div class="about__grid">
+      <div class="about__images" @slideInLeft>
+        <div class="about__img-main">
+          <app-lazy-image [src]="images[0]" alt="N'OIR reception with chandelier" aspectRatio="3/4" />
+        </div>
+        <div class="about__img-secondary">
+          <app-lazy-image [src]="images[1]" alt="Luxury styling stations" aspectRatio="1/1" />
+          <app-lazy-image [src]="images[2]" alt="Salon terrace lounge" aspectRatio="1/1" />
+        </div>
+      </div>
+
+      <div class="about__content" @slideInRight>
+        <h3 class="about__heading">The Art of Luxury</h3>
+        <p class="about__text">{{ info.story }}</p>
+        <p class="about__text">{{ info.experience }}</p>
+
+        <blockquote class="about__quote">
+          <p>"{{ info.founderMessage }}"</p>
+          <cite>— Founder, N'OIR</cite>
+        </blockquote>
+      </div>
+    </div>
+
+    <div class="about__stats" id="about-stats" @fadeIn>
+      @for (stat of stats; track stat.label; let i = $index) {
+        <div class="about__stat">
+          <span class="about__stat-value">{{ counters()[i] }}{{ stat.suffix }}</span>
+          <span class="about__stat-label">{{ stat.label }}</span>
+        </div>
+      }
+    </div>
+  </div>
+</section>

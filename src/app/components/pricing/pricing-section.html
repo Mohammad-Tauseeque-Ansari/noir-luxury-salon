@@ -1,0 +1,30 @@
+<section class="pricing section" id="pricing" aria-labelledby="pricing-title">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-header__label">Membership</span>
+      <h2 class="section-header__title" id="pricing-title">Pricing Packages</h2>
+    </div>
+
+    <div class="pricing__grid" @fadeInStagger>
+      @for (tier of tiers; track tier.id) {
+        <article class="pricing__card" [class.highlighted]="tier.highlighted">
+          @if (tier.highlighted) {
+            <span class="pricing__badge">Most Popular</span>
+          }
+          <h3>{{ tier.name }}</h3>
+          <div class="pricing__price">
+            <span class="pricing__amount">{{ formatPrice(tier.price) }}</span>
+            <span class="pricing__period">/ {{ tier.period }}</span>
+          </div>
+          <p class="pricing__desc">{{ tier.description }}</p>
+          <ul>
+            @for (feature of tier.features; track feature) {
+              <li>{{ feature }}</li>
+            }
+          </ul>
+          <a routerLink="/appointment" class="btn-primary">Get Started</a>
+        </article>
+      }
+    </div>
+  </div>
+</section>

@@ -1,0 +1,78 @@
+<section class="booking section" id="appointment" aria-labelledby="booking-title">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-header__label">Reserve Your Experience</span>
+      <h2 class="section-header__title" id="booking-title">Book Appointment</h2>
+    </div>
+
+    @if (success()) {
+      <div class="booking__success" role="alert" @fadeIn>
+        <strong>✦ Appointment request received!</strong>
+        @if (whatsappOpened()) {
+          <p>WhatsApp has opened with your booking details — please tap <em>Send</em> so our team gets notified instantly.</p>
+        } @else {
+          <p>We'll contact you shortly to confirm.</p>
+        }
+      </div>
+    }
+
+    <form class="booking__form glass-card" [formGroup]="form" (ngSubmit)="onSubmit()" novalidate>
+      <div class="booking__grid">
+        <div class="booking__field" [class.invalid]="isInvalid('name')">
+          <label for="name">Full Name *</label>
+          <input id="name" type="text" formControlName="name" placeholder="Your name" autocomplete="name" />
+          @if (isInvalid('name')) { <span class="booking__error">Please enter your name</span> }
+        </div>
+
+        <div class="booking__field" [class.invalid]="isInvalid('phone')">
+          <label for="phone">Phone *</label>
+          <input id="phone" type="tel" formControlName="phone" placeholder="10-digit mobile" autocomplete="tel" />
+          @if (isInvalid('phone')) { <span class="booking__error">Valid 10-digit number required</span> }
+        </div>
+
+        <div class="booking__field" [class.invalid]="isInvalid('email')">
+          <label for="email">Email *</label>
+          <input id="email" type="email" formControlName="email" placeholder="you@email.com" autocomplete="email" />
+          @if (isInvalid('email')) { <span class="booking__error">Valid email required</span> }
+        </div>
+
+        <div class="booking__field" [class.invalid]="isInvalid('service')">
+          <label for="service">Service *</label>
+          <select id="service" formControlName="service">
+            <option value="" disabled>Select a service</option>
+            @for (s of services; track s.id) {
+              <option [value]="s.id">{{ s.name }}</option>
+            }
+          </select>
+          @if (isInvalid('service')) { <span class="booking__error">Please select a service</span> }
+        </div>
+
+        <div class="booking__field" [class.invalid]="isInvalid('date')">
+          <label for="date">Preferred Date *</label>
+          <input id="date" type="date" formControlName="date" />
+          @if (isInvalid('date')) { <span class="booking__error">Please select a date</span> }
+        </div>
+
+        <div class="booking__field" [class.invalid]="isInvalid('time')">
+          <label for="time">Preferred Time *</label>
+          <select id="time" formControlName="time">
+            <option value="" disabled>Select time</option>
+            @for (slot of timeSlots; track slot) {
+              <option [value]="slot">{{ slot }}</option>
+            }
+          </select>
+          @if (isInvalid('time')) { <span class="booking__error">Please select a time</span> }
+        </div>
+      </div>
+
+      <div class="booking__field booking__field--full">
+        <label for="notes">Special Notes</label>
+        <textarea id="notes" formControlName="notes" rows="3" placeholder="Any special requests or preferences..."></textarea>
+      </div>
+
+      <button type="submit" class="btn-primary booking__submit" [disabled]="sending()">
+        {{ sending() ? 'Sending…' : 'Confirm Booking' }}
+      </button>
+    </form>
+  </div>
+</section>

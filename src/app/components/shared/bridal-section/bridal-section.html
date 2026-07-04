@@ -1,0 +1,32 @@
+<section class="bridal section" id="bridal" aria-labelledby="bridal-title">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-header__label">Your Special Day</span>
+      <h2 class="section-header__title" id="bridal-title">Bridal Collection</h2>
+      <p class="section-header__subtitle">Exquisite bridal packages crafted for perfection</p>
+    </div>
+
+    <div class="bridal__grid" @fadeInStagger>
+      @for (pkg of packages; track pkg.id) {
+        <article class="bridal__card">
+          <div class="bridal__card-image">
+            <app-lazy-image [src]="pkg.image" [alt]="pkg.name" aspectRatio="16/10" />
+          </div>
+          <div class="bridal__card-body">
+            <h3>{{ pkg.name }}</h3>
+            <p>{{ pkg.description }}</p>
+            <ul>
+              @for (feature of pkg.features; track feature) {
+                <li>{{ feature }}</li>
+              }
+            </ul>
+            <div class="bridal__card-footer">
+              <span class="bridal__price">{{ formatPrice(pkg.price) }}</span>
+              <a routerLink="/appointment" [queryParams]="{ service: 'bridal-makeup' }" class="btn-primary">Book Consultation</a>
+            </div>
+          </div>
+        </article>
+      }
+    </div>
+  </div>
+</section>

@@ -1,0 +1,225 @@
+@use '../../../styles/mixins' as *;
+
+.navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 1000;
+  height: var(--navbar-height);
+  transition: all var(--transition-smooth);
+
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: transparent;
+    transition: background var(--transition-smooth);
+    pointer-events: none;
+  }
+
+  &.scrolled::before {
+    @include glass-dark;
+    background: var(--glass-bg);
+    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+  }
+
+  &__inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 100%;
+    position: relative;
+    z-index: 1;
+  }
+
+  &__logo {
+    display: flex;
+    flex-direction: column;
+    text-decoration: none;
+
+    &-text {
+      font-family: var(--font-heading);
+      font-size: 1.5rem;
+      letter-spacing: 0.25em;
+      color: var(--color-text);
+      line-height: 1;
+    }
+
+    &-sub {
+      font-size: 0.5625rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--color-gold);
+      margin-top: 2px;
+    }
+  }
+
+  &__nav {
+    display: none;
+    align-items: center;
+    gap: 2rem;
+
+    @media (min-width: 1024px) {
+      display: flex;
+    }
+  }
+
+  &__link {
+    font-size: 0.8125rem;
+    font-weight: 400;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--color-text);
+    text-decoration: none;
+    background: none;
+    border: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+    padding: 0.5rem 0;
+    position: relative;
+    transition: color var(--transition-fast);
+
+    &::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: 1px;
+      background: var(--color-gold);
+      transform: scaleX(0);
+      transition: transform var(--transition-smooth);
+    }
+
+    &:hover, &.active {
+      color: var(--color-gold);
+      &::after { transform: scaleX(1); }
+    }
+  }
+
+  &__mega-wrap {
+    position: relative;
+  }
+
+  &__mega {
+    position: absolute;
+    top: calc(100% + 1rem);
+    left: 50%;
+    transform: translateX(-50%);
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
+    padding: 2rem 2.5rem;
+    min-width: 520px;
+    @include glass-dark;
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-dark);
+    animation: fadeInUp 0.3s ease;
+
+    h4 {
+      font-family: var(--font-body);
+      font-size: 0.6875rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--color-gold);
+      margin-bottom: 0.75rem;
+    }
+
+    ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    a {
+      font-size: 0.875rem;
+      color: var(--color-text-muted);
+      transition: color var(--transition-fast);
+
+      &:hover { color: var(--color-gold); }
+    }
+  }
+
+  &__actions {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  &__theme {
+    background: none;
+    border: none;
+    color: var(--color-text);
+    cursor: pointer;
+    padding: 0.5rem;
+    display: flex;
+    transition: color var(--transition-fast);
+
+    &:hover { color: var(--color-gold); }
+  }
+
+  &__cta {
+    display: none;
+    padding: 0.625rem 1.5rem;
+    font-size: 0.6875rem;
+
+    @media (min-width: 768px) {
+      display: inline-flex;
+    }
+  }
+
+  &__burger {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 0.5rem;
+
+    @media (min-width: 1024px) {
+      display: none;
+    }
+
+    span {
+      display: block;
+      width: 24px;
+      height: 2px;
+      background: var(--color-text);
+      transition: all var(--transition-fast);
+    }
+  }
+
+  &__mobile {
+    position: fixed;
+    inset: 0;
+    top: var(--navbar-height);
+    background: var(--color-bg);
+    z-index: 999;
+    padding: 2rem;
+    animation: fadeIn 0.3s ease;
+
+    nav {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+
+      a {
+        font-size: 1.125rem;
+        letter-spacing: 0.05em;
+        color: var(--color-text);
+        padding: 0.5rem 0;
+        border-bottom: 1px solid var(--color-border);
+      }
+
+      .btn-primary {
+        margin-top: 1rem;
+        text-align: center;
+      }
+    }
+  }
+}

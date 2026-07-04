@@ -1,0 +1,77 @@
+<header class="navbar" [class.scrolled]="scrollService.isScrolled()" role="banner">
+  <div class="navbar__inner container">
+    <a routerLink="/" class="navbar__logo" aria-label="N'OIR The Luxury Salon - Home">
+      <span class="navbar__logo-text">N'OIR</span>
+      <span class="navbar__logo-sub">The Luxury Salon</span>
+    </a>
+
+    <nav class="navbar__nav" aria-label="Main navigation">
+      @for (link of navLinks; track link.path) {
+        @if (link.label === 'Services') {
+          <div class="navbar__mega-wrap">
+            <button
+              class="navbar__link navbar__link--mega"
+              (click)="toggleMega()"
+              [attr.aria-expanded]="megaOpen()"
+              aria-haspopup="true"
+            >
+              Services
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M6 9l6 6 6-6"/>
+              </svg>
+            </button>
+            @if (megaOpen()) {
+              <div class="navbar__mega" @fadeIn role="menu">
+                @for (cat of megaMenu; track cat.title) {
+                  <div class="navbar__mega-col">
+                    <h4>{{ cat.title }}</h4>
+                    <ul>
+                      @for (item of cat.items; track item.label) {
+                        <li>
+                          <a [routerLink]="item.path" (click)="closeAll()">{{ item.label }}</a>
+                        </li>
+                      }
+                    </ul>
+                  </div>
+                }
+              </div>
+            }
+          </div>
+        } @else {
+          <a
+            [routerLink]="link.path"
+            routerLinkActive="active"
+            [routerLinkActiveOptions]="{ exact: link.path === '/' }"
+            class="navbar__link"
+            (click)="closeAll()"
+          >{{ link.label }}</a>
+        }
+      }
+    </nav>
+
+    <div class="navbar__actions">
+      <button class="navbar__theme" (click)="themeService.toggle()" [attr.aria-label]="themeService.theme() === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'">
+        @if (themeService.theme() === 'dark') {
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
+        } @else {
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg>
+        }
+      </button>
+      <a routerLink="/appointment" class="btn-primary navbar__cta">Book Now</a>
+      <button class="navbar__burger" (click)="toggleMobile()" [attr.aria-expanded]="mobileOpen()" aria-label="Toggle menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+
+  @if (mobileOpen()) {
+    <div class="navbar__mobile" role="dialog" aria-label="Mobile menu">
+      <nav>
+        @for (link of navLinks; track link.path) {
+          <a [routerLink]="link.path" (click)="closeAll()">{{ link.label }}</a>
+        }
+        <a routerLink="/appointment" class="btn-primary" (click)="closeAll()">Book Appointment</a>
+      </nav>
+    </div>
+  }
+</header>

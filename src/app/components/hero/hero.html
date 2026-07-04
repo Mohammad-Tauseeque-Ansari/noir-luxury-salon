@@ -1,0 +1,45 @@
+<section class="hero" aria-label="Welcome to N'OIR The Luxury Salon">
+  <div class="hero__bg-wrap">
+    <div class="hero__media" [style.transform]="'translateY(' + parallaxY() + 'px)'">
+      <video
+        #heroVideo
+        class="hero__video"
+        [poster]="heroImage"
+        autoplay
+        muted
+        loop
+        playsinline
+        preload="auto"
+        aria-hidden="true"
+      >
+        <source [src]="heroVideoSrc" type="video/mp4" />
+      </video>
+      <img class="hero__poster" [src]="heroImage" alt="" aria-hidden="true" />
+    </div>
+    <div class="hero__overlay"></div>
+  </div>
+
+  <div class="hero__content container">
+    <div class="hero__badge animate-float" @fadeIn>Est. 2018 — Nagpur</div>
+    <h1 class="hero__title" @textReveal>
+      Where Beauty<br />
+      <em>Meets Artistry</em>
+    </h1>
+    <p class="hero__desc" @fadeIn>
+      Experience the pinnacle of luxury grooming at N'OIR — where every visit
+      is a transformation crafted by master artisans.
+    </p>
+    <div class="hero__actions" @fadeIn>
+      <a routerLink="/appointment" class="btn-primary">Book Appointment</a>
+      <button class="btn-outline" (click)="scrollToServices()">Explore Services</button>
+    </div>
+  </div>
+
+  <button class="hero__scroll" (click)="scrollToServices()" aria-label="Scroll to services">
+    <span>Scroll</span>
+    <div class="hero__scroll-line"></div>
+  </button>
+
+  <div class="hero__floating hero__floating--1" aria-hidden="true">✦</div>
+  <div class="hero__floating hero__floating--2" aria-hidden="true">◈</div>
+</section>

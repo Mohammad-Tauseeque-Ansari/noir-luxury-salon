@@ -1,0 +1,62 @@
+@use '../../../styles/mixins' as *;
+
+.team {
+  &__grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 2rem;
+  }
+
+  &__card {
+    text-align: center;
+    @include card-hover-glow;
+  }
+
+  &__photo {
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    margin-bottom: 1.25rem;
+    @include image-zoom;
+  }
+
+  &__info {
+    h3 {
+      font-family: var(--font-heading);
+      font-size: 1.25rem;
+      margin-bottom: 0.25rem;
+    }
+  }
+
+  &__role {
+    display: block;
+    font-size: 0.6875rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--color-gold);
+    margin-bottom: 0.5rem;
+  }
+
+  &__spec {
+    @include body-text;
+    font-size: 0.875rem;
+    margin-bottom: 0.5rem;
+  }
+
+  &__exp {
+    display: block;
+    font-size: 0.75rem;
+    color: var(--color-text-muted);
+    margin-bottom: 1rem;
+  }
+
+  &__instagram {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.375rem;
+    font-size: 0.75rem;
+    color: var(--color-gold);
+    transition: opacity var(--transition-fast);
+
+    &:hover { opacity: 0.7; }
+  }
+}

@@ -1,0 +1,40 @@
+<section class="gallery section" id="gallery" aria-labelledby="gallery-title">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-header__label">Transformations</span>
+      <h2 class="section-header__title" id="gallery-title">Before & After Gallery</h2>
+    </div>
+
+    <div class="gallery__filters" role="tablist">
+      @for (f of filters; track f.value) {
+        <button
+          role="tab"
+          class="gallery__filter"
+          [class.active]="activeFilter() === f.value"
+          (click)="setFilter(f.value)"
+        >{{ f.label }}</button>
+      }
+    </div>
+
+    <div class="gallery__masonry" @listAnimation>
+      @for (item of filteredGallery; track item.id) {
+        <button class="gallery__item" (click)="openLightbox(item)" [attr.aria-label]="'View ' + item.title">
+          <app-lazy-image [src]="item.image" [alt]="item.title" aspectRatio="3/4" />
+          <div class="gallery__item-overlay">
+            <span>{{ item.title }}</span>
+          </div>
+        </button>
+      }
+    </div>
+  </div>
+
+  @if (lightboxItem(); as item) {
+    <div class="gallery__lightbox" (click)="closeLightbox()" role="dialog" aria-modal="true">
+      <button class="gallery__lightbox-close" (click)="closeLightbox()" aria-label="Close">&times;</button>
+      <div class="gallery__lightbox-content" (click)="$event.stopPropagation()">
+        <img [src]="item.image" [alt]="item.title" />
+        <p>{{ item.title }}</p>
+      </div>
+    </div>
+  }
+</section>

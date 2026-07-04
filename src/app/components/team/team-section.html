@@ -1,0 +1,30 @@
+<section class="team section" id="team" aria-labelledby="team-title">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-header__label">Master Artisans</span>
+      <h2 class="section-header__title" id="team-title">Our Experts</h2>
+    </div>
+
+    <div class="team__grid" @fadeInStagger>
+      @for (member of team; track member.id) {
+        <article class="team__card">
+          <div class="team__photo">
+            <app-lazy-image [src]="member.image" [alt]="member.name" aspectRatio="3/4" />
+          </div>
+          <div class="team__info">
+            <h3>{{ member.name }}</h3>
+            <span class="team__role">{{ member.role }}</span>
+            <p class="team__spec">{{ member.specialization }}</p>
+            <span class="team__exp">{{ member.experience }}+ Years Experience</span>
+            <a [href]="member.instagram" target="_blank" rel="noopener" class="team__instagram" aria-label="Follow on Instagram">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/>
+              </svg>
+              Instagram
+            </a>
+          </div>
+        </article>
+      }
+    </div>
+  </div>
+</section>

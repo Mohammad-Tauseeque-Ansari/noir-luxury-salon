@@ -1,0 +1,23 @@
+<section class="instagram section" id="instagram" aria-labelledby="instagram-title">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-header__label">&#64;noirtheluxurysalon</span>
+      <h2 class="section-header__title" id="instagram-title">Instagram Feed</h2>
+    </div>
+
+    <div class="instagram__grid" @fadeInStagger>
+      @for (post of posts; track post.id) {
+        <a [href]="post.url" target="_blank" rel="noopener" class="instagram__item">
+          <app-lazy-image [src]="post.image" alt="Instagram post" aspectRatio="1/1" />
+          <div class="instagram__overlay">
+            <span>♥ {{ post.likes }}</span>
+          </div>
+        </a>
+      }
+    </div>
+
+    <div class="instagram__follow">
+      <a href="https://instagram.com/noirtheluxurysalon" target="_blank" rel="noopener" class="btn-outline">Follow Us on Instagram</a>
+    </div>
+  </div>
+</section>
